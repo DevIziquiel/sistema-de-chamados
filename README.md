@@ -13,6 +13,38 @@ O sistema permite cadastrar, consultar, listar e encerrar chamados, armazenando 
 - Git
 - GitHub
 
+## Banco de dados
+
+- SQLite
+
+O projeto está em processo de migração do armazenamento em arquivos JSON para um banco de dados SQLite.
+
+### Implementações realizadas
+- Criação da conexão com o banco de dados utilizando `sqlite3`.
+- Criação da tabela `chamados`.
+- Definição dos campos: ID, solicitante, problema, prioridade, setor e status.
+- Implementação da função para cadastrar chamados utilizando `INSERT INTO`.
+- Implementação inicial da função de listagem utilizando `SELECT`.
+
+### Estrutura do banco
+A tabela `chamados` possui os seguintes campos:
+
+| Campo | Tipo |
+|---|---|
+| id | INTEGER |
+| solicitante | TEXT |
+| problema | TEXT |
+| prioridade | TEXT |
+| setor | TEXT |
+| status | TEXT |
+
+### Próximas etapas
+- Integrar as operações do SQLite ao menu principal.
+- Implementar consulta de chamados por ID.
+- Implementar atualização do status dos chamados.
+- Concluir a migração das funcionalidades do JSON para SQLite.
+
+
 ## Funcionalidades
 
 - Cadastro de chamados.
