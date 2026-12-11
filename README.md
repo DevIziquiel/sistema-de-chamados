@@ -4,7 +4,7 @@ Sistema de gerenciamento de chamados desenvolvido em Python como projeto prátic
 
 ## Sobre o projeto
 
-O sistema permite cadastrar, consultar, listar e encerrar chamados, armazenando as informações em um arquivo JSON para que os dados permaneçam salvos mesmo após fechar o programa.
+O sistema permite cadastrar, consultar, listar e encerrar chamados, armazenando as informações em um arquivo JSON (e futuramente em um banco de dados)  para que os dados permaneçam salvos mesmo após fechar o programa.
 
 ## Tecnologias utilizadas
 
