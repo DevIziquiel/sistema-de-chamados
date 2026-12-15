@@ -24,7 +24,7 @@ def criar_tabela():
     conexao.close()
 
 # 3. Cadastro de chamados
-def cadastrar_chamado(solicitante,problema,prioridade,setor, ):
+def cadastrar_chamado(solicitante ,problema ,prioridade ,setor ):
     conexao = conectar()
 
 
@@ -37,16 +37,46 @@ def cadastrar_chamado(solicitante,problema,prioridade,setor, ):
     conexao.commit()
     conexao.close()
 
-# 4. Testes
-criar_tabela()
-    
-cadastrar_chamado(
+# 4. Listar os chamados 
+def listar_chamados():
+    conexao = conectar()
 
-    "Victor",
-    "computador não liga",
-    "Alta",
-    "Drogaria"
+    chamados = conexao.execute("""
+        SELECT * FROM chamados
+""").fetchall()
 
-)
+    conexao.close()
 
-print("Chamado cadastrado com sucesso")
+    return chamados
+
+# 5. Consultar chamado pelo ID
+def consultar_chamado(id_chamado):
+    conexao = conectar()
+
+    chamado = conexao.execute("""
+        SELECT * FROM chamados
+        WHERE id = ?
+""", (id_chamado,)).fetchone()
+
+    conexao.close()
+
+    return chamado
+
+
+# 6. Encerrar chamados 
+def encerrar_chamado(id_chamado):
+    conexao = conectar()
+
+    cursor = conexao.execute("""
+        UPDATE chamados
+        SET status = 'Concluído'
+        WHERE id = ? 
+    """, (id_chamado,))
+
+    conexao.commit()
+    conexao.close()
+
+    if  cursor.rowcount == 0:
+        print("Chamado não encontrado.")
+    else:
+        print("Chamado encerrado com sucesso.")
