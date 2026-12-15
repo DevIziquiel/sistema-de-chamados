@@ -1,80 +1,44 @@
-# Sistema de Chamados
+# Sistema de Chamados TI
 
-Sistema de gerenciamento de chamados desenvolvido em Python como projeto prático de estudos e desenvolvimento de lógica de programação.
-
-## Sobre o projeto
-
-O sistema permite cadastrar, consultar, listar e encerrar chamados, armazenando as informações em um arquivo JSON (e futuramente em um banco de dados)  para que os dados permaneçam salvos mesmo após fechar o programa.
+Sistema desenvolvido em Python para gerenciamento de chamados de suporte técnico, utilizando SQLite para armazenamento de dados.
 
 ## Tecnologias utilizadas
 
 - Python
-- JSON
+- SQLite
 - Git
 - GitHub
 
-## Banco de dados
-
-- SQLite
-
-O projeto está em processo de migração do armazenamento em arquivos JSON para um banco de dados SQLite.
-
-### Implementações realizadas
-- Criação da conexão com o banco de dados utilizando `sqlite3`.
-- Criação da tabela `chamados`.
-- Definição dos campos: ID, solicitante, problema, prioridade, setor e status.
-- Implementação da função para cadastrar chamados utilizando `INSERT INTO`.
-- Implementação inicial da função de listagem utilizando `SELECT`.
-
-### Estrutura do banco
-A tabela `chamados` possui os seguintes campos:
-
-| Campo | Tipo |
-|---|---|
-| id | INTEGER |
-| solicitante | TEXT |
-| problema | TEXT |
-| prioridade | TEXT |
-| setor | TEXT |
-| status | TEXT |
-
-### Próximas etapas
-- Integrar as operações do SQLite ao menu principal.
-- Implementar consulta de chamados por ID.
-- Implementar atualização do status dos chamados.
-- Concluir a migração das funcionalidades do JSON para SQLite.
-
-
-## Funcionalidades
+## Funcionalidades implementadas
 
 - Cadastro de chamados.
-- Listagem de todos os chamados.
-- Consulta de chamados pelo ID.
-- Definição de prioridade: baixa, média, alta ou urgente.
+- Geração automática de ID.
+- Definição de prioridade (baixa, média, alta e urgente).
 - Identificação do setor responsável.
+- Listagem de chamados.
+- Consulta de chamados pelo ID.
 - Encerramento de chamados.
-- Armazenamento persistente dos dados em JSON.
-
-## Como executar
-
-1. Tenha o Python instalado.
-2. Clone este repositório.
-3. Abra a pasta do projeto no terminal.
-4. Execute:
-
-```bash
-python main.py
-```
+- Controle de status (Aberto e Concluído).
+- Persistência dos dados em banco SQLite.
 
 ## Estrutura do projeto
 
-```text
-sistema-de-chamados/
-├── main.py
-├── chamados.json
-└── README.md
-```
+- `mainsqlite.py`: arquivo principal, responsável pelo menu e interação com o usuário.
+- `database.py`: responsável pela conexão, criação da tabela e operações no banco de dados.
+- `chamados.db`: banco de dados SQLite.
+- `versao JSon/`: contém a versão inicial do projeto, desenvolvida utilizando arquivos JSON.
+
+## Evolução do projeto
+
+O projeto começou utilizando arquivos JSON para armazenar os chamados. Posteriormente, evoluiu para SQLite, permitindo uma estrutura mais organizada para armazenamento e consulta dos dados.
+
+## Próximas etapas
+
+- Desenvolvimento de uma API REST.
+- Criação de uma interface gráfica.
+- Implementação de testes.
+- Melhorias na estrutura e organização do código.
 
 ## Objetivo
 
-Projeto desenvolvido para praticar programação em Python, manipulação de arquivos JSON, estruturas de dados, funções e versionamento de código com Git e GitHub.
+Projeto desenvolvido para praticar programação Python, lógica de programação, manipulação de banco de dados e conceitos de desenvolvimento de software.
